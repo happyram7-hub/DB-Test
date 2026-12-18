@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type a Letter - How the Internet Works</title>
+<style>
+:root{--sun:#fff3c4;--ink:#1c2541;--apple:#e63946;--leaf:#2a9d8f;--sky:#3a86ff;--gh:#6e40c9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:18px/1.5 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{text-align:center;padding:22px 16px 6px}
+header h1{margin:0;font-size:34px;letter-spacing:.5px}
+header p{margin:4px 0 0;color:#4b5573}
+main{max-width:960px;margin:0 auto;padding:12px 16px 40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.try label{display:block;font:700 26px "Trebuchet MS",sans-serif;margin-bottom:10px}
+.try .line{display:flex;gap:12px}
+#letter{width:110px;font:700 56px "Trebuchet MS",sans-serif;text-align:center;text-transform:uppercase;border:3px solid var(--ink);border-radius:14px;padding:4px;background:#fffdf2}
+#go{flex:1;font:700 24px "Trebuchet MS",sans-serif;background:var(--apple);color:#fff;border:3px solid var(--ink);border-radius:14px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#go:disabled{opacity:.6;cursor:wait}
+#letter:focus-visible,#go:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.stage{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.stage img{max-width:100%;max-height:230px;border-radius:14px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.word{font:700 40px "Trebuchet MS",sans-serif;margin-top:8px}
+.hint{color:#6a7390}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.flow h2,.stage h2{margin:0 0 10px;font-size:22px}
+.layer{display:flex;gap:12px;align-items:flex-start;padding:12px;border:3px dashed #b8bfd3;border-radius:14px;margin-bottom:12px;opacity:.55;transition:.3s}
+.layer.on{opacity:1;border-style:solid;border-color:var(--ink);background:#f7f9ff;transform:scale(1.02)}
+.badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;border:3px solid var(--ink)}
+.l-html .badge{background:var(--sky)}
+.l-gh .badge{background:var(--gh)}
+.l-sb .badge{background:var(--leaf)}
+.layer b{display:block}
+.layer small{display:block;color:#4b5573}
+.msg{font-weight:700}
+pre{margin:8px 0 0;background:#1c2541;color:#d9e2ff;padding:10px 12px;border-radius:10px;font:15px/1.5 Consolas,monospace;overflow-x:auto}
+pre .hl{background:#fcd34d;color:#1c2541;border-radius:4px;padding:0 3px}
+details{margin-top:18px;background:#fffdf2;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:16px}
+summary{cursor:pointer;font-weight:700}
+.err{color:#b3261e;font-weight:700}
+@media(prefers-reduced-motion:reduce){.stage img{animation:none}.layer{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Type a Letter!</h1>
+  <p>Watch what happens inside the internet, step by step</p>
+</header>
+
+<main>
+  <div class="grid">
+    <div>
+      <form class="card try" id="form" autocomplete="off">
+        <label for="letter">TYPE A LETTER</label>
+        <div class="line">
+          <input id="letter" maxlength="1" inputmode="text" aria-label="Type a letter">
+          <button id="go" type="submit">Submit</button>
+        </div>
+      </form>
+      <div class="card stage" id="stage" style="margin-top:20px" aria-live="polite">
+        <div class="hint">Type <b>A</b> and press Submit.<br>Then try other letters too!</div>
+      </div>
+    </div>
+
+    <div class="card flow">
+      <h2>What is happening inside?</h2>
+
+      <div class="layer l-html" id="L1">
+        <div class="badge">1</div>
+        <div><b>HTML &ndash; the Frontend</b><small>The screen you see and touch</small>
+          <span class="msg" id="m1"></span></div>
+      </div>
+
+      <div class="layer l-gh" id="L2">
+        <div class="badge">2</div>
+        <div><b>GitHub &ndash; the Code</b><small>The instructions are kept here</small>
+          <span class="msg" id="m2"></span>
+<pre id="code">if (letter == "A") {
+  get the Apple picture   // the rule
+} else {
+  look in the database
+}</pre></div>
+      </div>
+
+      <div class="layer l-sb" id="L3">
+        <div class="badge">3</div>
+        <div><b>Supabase &ndash; the Database</b><small>The big cupboard where pictures are stored</small>
+          <span class="msg" id="m3"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>For the teacher</summary>
+    <p>This page is the <b>frontend</b> (HTML, CSS, JavaScript). The file lives on <b>GitHub</b>, and GitHub Pages delivers it to the browser. The <code>if (letter === "A")</code> rule is written in the code stored on GitHub, and the browser runs it. Strictly, GitHub stores and serves the code, while the browser runs it. <b>Supabase</b> is the backend: it keeps the picture list in a table and the image files in storage.</p>
+  </details>
+</main>
+
+<script>
+/* ============ SETTINGS: put your own Supabase details here ============ */
+const SUPABASE_URL      = "https://ftongffyjkzpexmwglrc.supabase.co/rest/v1";
+const SUPABASE_ANON_KEY = "
+sb_publishable_hDze7s5c77IdHJEhiyx20Q_3-xSrhxp";   // the "anon public" key only, never the service_role key
+const TABLE             = "letters";                 // columns: letter, word, image_url
+/* ====================================================================== */
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const form = $("form"), input = $("letter"), btn = $("go"), stage = $("stage");
+
+function setLayer(n, msg){
+  [1,2,3].forEach(i => { $("L"+i).classList.toggle("on", i === n); });
+  if(n){ $("m"+n).textContent = msg || ""; }
+}
+function clearMsgs(){ ["m1","m2","m3"].forEach(i => $(i).textContent = ""); }
+
+function setCode(branch){
+  const lines = [
+    'if (letter == "A") {',
+    '  get the Apple picture   // the rule',
+    '} else {',
+    '  look in the database',
+    '}'
+  ];
+  const mark = branch === "A" ? [0,1] : branch === "other" ? [2,3] : [];
+  $("code").innerHTML = lines.map((l,i) => mark.includes(i) ? '<span class="hl">'+l+'</span>' : l).join("\n");
+}
+
+async function askSupabase(letter){
+  if(SUPABASE_URL.includes("YOUR-PROJECT") || SUPABASE_ANON_KEY.includes("YOUR-ANON")){
+    throw new Error("NOT_CONFIGURED");
+  }
+  const url = SUPABASE_URL + "/rest/v1/" + TABLE +
+    "?letter=eq." + encodeURIComponent(letter) + "&select=letter,word,image_url&limit=1";
+  const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } });
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  const rows = await res.json();
+  return rows[0] || null;
+}
+
+function showPicture(row){
+  stage.innerHTML = "";
+  const img = new Image();
+  img.alt = "Picture of " + row.word;
+  img.src = row.image_url;
+  img.onerror = () => { stage.innerHTML = '<div class="err">The picture link did not open. Check the image_url in Supabase.</div>'; };
+  const w = document.createElement("div");
+  w.className = "word";
+  w.textContent = row.letter + " is for " + row.word + "!";
+  stage.append(img, w);
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const letter = input.value.trim().toUpperCase();
+  if(!/^[A-Z]$/.test(letter)){
+    stage.innerHTML = '<div class="hint">Please type <b>one letter</b> from A to Z.</div>';
+    return;
+  }
+  input.value = letter;
+  btn.disabled = true; clearMsgs(); setCode("");
+  stage.innerHTML = '<div class="hint">Working on it...</div>';
+
+  setLayer(1, 'You typed "' + letter + '" and pressed Submit.');
+  await sleep(1400);
+
+  setLayer(2, letter === "A" ? 'The rule says: this is an A!' : 'This is not A, so use the other rule.');
+  setCode(letter === "A" ? "A" : "other");
+  await sleep(1800);
+
+  setLayer(3, "Asking the database for the picture...");
+  try{
+    const row = await askSupabase(letter);
+    await sleep(900);
+    if(row && row.image_url){
+      $("m3").textContent = "Found it! Sending the picture back.";
+      await sleep(700);
+      setLayer(1, "Here comes the picture on your screen!");
+      showPicture(row);
+    }else{
+      $("m3").textContent = "No picture for this letter yet.";
+      stage.innerHTML = '<div class="hint">There is no picture for <b>' + letter + '</b> yet.<br>Ask the teacher to add one in Supabase!</div>';
+    }
+  }catch(err){
+    $("m3").textContent = "Could not reach the database.";
+    stage.innerHTML = err.message === "NOT_CONFIGURED"
+      ? '<div class="err">Teacher: add your Supabase URL and anon key at the top of the script in index.html.</div>'
+      : '<div class="err">Supabase did not answer (' + err.message + '). Check the internet and the table settings.</div>';
+  }finally{
+    btn.disabled = false; input.focus(); input.select();
+  }
+});
+input.focus();
+</script>
+</body>
+</html>
